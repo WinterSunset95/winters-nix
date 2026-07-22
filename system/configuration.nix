@@ -39,10 +39,29 @@
   #   useXkbConfig = true; # use xkb.options in tty.
   # };
 
-  services.xserver.enable = true;
 
-  # Configure keymap in X11
-  services.xserver.xkb.layout = "us";
+  # Configure x11
+  services.xserver = {
+    enable = true;
+    xkb = {
+      layout = "us";
+    };
+    windowManager = {
+      awesome = {
+        enable = true;
+      };
+      openbox = {
+        enable = true;
+      };
+    };
+    desktopManager = {
+      xfce = {
+        enable = true;
+        enableScreensaver = true;
+        enableWaylandSession = false;
+      };
+    };
+  };
   # services.xserver.xkb.options = "eurosign:e,caps:escape";
   services.keyd = {
     enable = true;
@@ -74,14 +93,22 @@
   services.libinput.enable = true;
 
   # Define a user account. Don't forget to set a password with ‘passwd’.
-  users.users.autumn = {
-    isNormalUser = true;
-    extraGroups = [ "wheel" "networkmanager" "video" "render" "kvm" ];
-    home = "/home/autumn";
-    shell = pkgs.zsh;
-    packages = with pkgs; [
-      tree
-    ];
+  users.users = {
+    autumn = {
+      isNormalUser = true;
+      extraGroups = [ "wheel" "networkmanager" "video" "render" "kvm" ];
+      home = "/home/autumn";
+      shell = pkgs.zsh;
+      packages = with pkgs; [
+        tree
+      ];
+    };
+    shadow = {
+      isNormalUser = true;
+      extraGroups = [ "networkmanager" "video" "render" "kvm" ];
+      home = "/home/shadow";
+      shell = pkgs.zsh;
+    };
   };
 
   programs.zsh.enable = true;
@@ -93,7 +120,6 @@
   security.polkit.enable = true;
 
   services.gnome.gnome-keyring.enable = true;
-  services.xserver.windowManager.awesome.enable = true;
   services.gvfs.enable = true;
   services.tumbler.enable = true;
 
