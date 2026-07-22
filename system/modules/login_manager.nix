@@ -5,6 +5,7 @@ let
   });
 in
 {
+  environment.systemPackages = [ sddm-astronaut ];
   services.displayManager.sddm = {
     enable = true;
     package = pkgs.kdePackages.sddm;

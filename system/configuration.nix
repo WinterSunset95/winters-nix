@@ -136,6 +136,7 @@
     wget
     android-tools
     home-manager
+    xwayland-satellite
   ];
 
   # Some programs need SUID wrappers, can be configured further or are
