@@ -16,6 +16,7 @@
       ./modules/performance.nix
       ./modules/gaming.nix
       ./modules/immich.nix
+      ./modules/power.nix
     ];
 
 
@@ -23,6 +24,7 @@
 
   # Flakes
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
+  nix.settings.trusted-users = [ "root" "@wheel" ];
 
   # Set your time zone.
   time.timeZone = "Asia/Calcutta";
@@ -96,7 +98,7 @@
   users.users = {
     autumn = {
       isNormalUser = true;
-      extraGroups = [ "wheel" "networkmanager" "video" "render" "kvm" ];
+      extraGroups = [ "wheel" "networkmanager" "video" "render" "kvm" "input" ];
       home = "/home/autumn";
       shell = pkgs.zsh;
       packages = with pkgs; [
@@ -137,6 +139,7 @@
     android-tools
     home-manager
     xwayland-satellite
+    evtest
   ];
 
   # Some programs need SUID wrappers, can be configured further or are

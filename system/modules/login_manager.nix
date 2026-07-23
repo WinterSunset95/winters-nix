@@ -5,6 +5,14 @@ let
   });
 in
 {
+  # Handle lid switch
+  services.logind.settings.Login = {
+    HandleLidSwitch = "lock";
+    HandleLidSwitchExternalPower = "lock";
+    HandleLidSwitchDocked = "ignore";
+  };
+
+  # Login Manager
   environment.systemPackages = [ sddm-astronaut ];
   services.displayManager.sddm = {
     enable = true;
