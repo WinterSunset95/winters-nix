@@ -7,4 +7,14 @@
     # video_nr=9 /dev/video9 so it doesn't conflict with a real webcam
     options v4l2loopback exclusive_caps=1 video_nr=9 card_label="OBS Virtual Camera"
   '';
+
+  # Enable sound.
+  security.rtkit.enable = true;
+  services.pipewire = {
+    enable = true;
+    alsa.enable = true;
+    # alsa.support32bit = true;
+    pulse.enable = true;
+  };
+
 }

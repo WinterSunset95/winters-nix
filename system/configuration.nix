@@ -13,10 +13,13 @@
       ./modules/login_manager.nix
       ./modules/networking.nix
       ./modules/multimedia.nix
+      ./modules/utilities.nix
       ./modules/performance.nix
       ./modules/gaming.nix
-      ./modules/immich.nix
+      ./modules/homelab.nix
       ./modules/power.nix
+      ./modules/desktop.nix
+      ./modules/users.nix
     ];
 
 
@@ -42,28 +45,6 @@
   # };
 
 
-  # Configure x11
-  services.xserver = {
-    enable = true;
-    xkb = {
-      layout = "us";
-    };
-    windowManager = {
-      awesome = {
-        enable = true;
-      };
-      openbox = {
-        enable = true;
-      };
-    };
-    desktopManager = {
-      xfce = {
-        enable = true;
-        enableScreensaver = true;
-        enableWaylandSession = false;
-      };
-    };
-  };
   # services.xserver.xkb.options = "eurosign:e,caps:escape";
   services.keyd = {
     enable = true;
@@ -82,48 +63,11 @@
   # Enable CUPS to print documents.
   # services.printing.enable = true;
 
-  # Enable sound.
-  security.rtkit.enable = true;
-  services.pipewire = {
-    enable = true;
-    alsa.enable = true;
-    # alsa.support32bit = true;
-    pulse.enable = true;
-  };
-
   # Enable touchpad support (enabled default in most desktopManager).
   services.libinput.enable = true;
 
-  # Define a user account. Don't forget to set a password with ‘passwd’.
-  users.users = {
-    autumn = {
-      isNormalUser = true;
-      extraGroups = [ "wheel" "networkmanager" "video" "render" "kvm" "input" ];
-      home = "/home/autumn";
-      shell = pkgs.zsh;
-      packages = with pkgs; [
-        tree
-      ];
-    };
-    shadow = {
-      isNormalUser = true;
-      extraGroups = [ "networkmanager" "video" "render" "kvm" ];
-      home = "/home/shadow";
-      shell = pkgs.zsh;
-    };
-  };
-
   programs.zsh.enable = true;
   programs.bash.enable = true;
-  programs.niri.enable = true;
-  programs.xfconf.enable = true;
-  programs.dconf.enable = true;
-
-  security.polkit.enable = true;
-
-  services.gnome.gnome-keyring.enable = true;
-  services.gvfs.enable = true;
-  services.tumbler.enable = true;
 
 
   # List packages installed in system profile.
@@ -150,10 +94,6 @@
   #   enableSSHSupport = true;
   # };
 
-  # List services that you want to enable:
-
-  # Enable the OpenSSH daemon.
-  # services.openssh.enable = true;
 
   # Open ports in the firewall.
   # networking.firewall.allowedTCPPorts = [ ... ];
