@@ -10,6 +10,7 @@
     gparted
     powertop
     fastfetch
+    jq
   ];
 
   powerManagement = {
