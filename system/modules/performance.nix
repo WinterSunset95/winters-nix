@@ -10,6 +10,8 @@
   ];
   boot.kernel.sysctl."vm.swappiness" = 10;
 
+  systemd.coredump.enable = false;
+
   services.earlyoom = {
     enable = true;
     freeMemKillThreshold = 5;
