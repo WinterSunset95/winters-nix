@@ -19,4 +19,17 @@
       "--avoid '^niri$|^kitty$|^sshd$'"
     ];
   };
+
+  systemd.services.nix-daemon.serviceConfig = {
+    MemoryMax = "16G";
+    MemoryHigh = "14G";
+  };
+
+  nix.settings = {
+    cores = 2;
+    max-jobs = 1;
+  };
+  
+  nix.daemonCPUSchedPolicy = "idle";
+  nix.daemonIOSchedClass = "idle";
 }
