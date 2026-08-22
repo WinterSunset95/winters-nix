@@ -19,4 +19,10 @@
     inetutils
   ];
 
+  networking.extraHosts = ''
+  # --- HTB boxes ---
+  10.129.28.5         cap.htb
+  10.129.29.31        aegis.korvia.htb
+  '';
+
 }
