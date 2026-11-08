@@ -3,7 +3,7 @@
   users.users = {
     autumn = {
       isNormalUser = true;
-      extraGroups = [ "wheel" "networkmanager" "video" "render" "kvm" "input" ];
+      extraGroups = [ "wheel" "networkmanager" "video" "render" "kvm" "input" "media"];
       home = "/home/autumn";
       shell = pkgs.zsh;
       packages = with pkgs; [
