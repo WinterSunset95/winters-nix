@@ -10,6 +10,12 @@
         tree
       ];
     };
+    steven = {
+      isNormalUser = true;
+      extraGroups = [ "wheel" "networkmanager" "video" "render" "kvm" "input" "media" ];
+      home = "/home/steven";
+      shell = pkgs.zsh;
+    };
     shadow = {
       isNormalUser = true;
       extraGroups = [ "networkmanager" "video" "render" "kvm" ];
